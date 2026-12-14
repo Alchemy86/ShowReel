@@ -459,6 +459,14 @@ pub struct WallSpec {
     /// Decoded width per clip. A wall holds every clip at once, so keep it small.
     pub max_width: u32,
     pub seed: u64,
+    /// When the wall starts, in its scene. A second wall `from` the first one's end, with a
+    /// different clip set, is how a wall swaps its content at a beat.
+    pub from: Time,
+    /// What each panel does on arriving and on leaving (a pop, a fade). With a `stagger` the
+    /// panels arrive column by column, left to right: a cascade rather than one pop.
+    pub enter: Option<Motion>,
+    pub exit: Option<Motion>,
+    pub stagger: Time,
 }
 
 impl Default for WallSpec {
@@ -476,6 +484,10 @@ impl Default for WallSpec {
             opacity: 1.0,
             max_width: 480,
             seed: 1,
+            from: Time::ZERO,
+            enter: None,
+            exit: None,
+            stagger: Time::ZERO,
         }
     }
 }
@@ -1138,7 +1150,6 @@ impl Layer {
             return Vec::new();
         }
         let (fw, fh) = spec.frame;
-        let over = spec.over.as_secs();
         let cols = spec.cols as f64;
         let cw = (1.0 - spec.gap * (cols + 1.0)) / cols;
         let mut order: Vec<usize> = (0..assets.len()).collect();
@@ -1150,7 +1161,9 @@ impl Layer {
         let mut n = 0usize;
         for c in 0..spec.cols {
             let dir = if c % 2 == 0 { 1.0 } else { -1.0 };
-            let dy = dir * spec.speed * (0.55 + 0.9 * wall_unit(spec.seed, 2000 + c)) * over;
+            let lead = spec.stagger * c as f64;
+            let dur = Time::secs((spec.over.as_secs() - lead.as_secs()).max(0.1));
+            let dy = dir * spec.speed * (0.55 + 0.9 * wall_unit(spec.seed, 2000 + c)) * dur.as_secs();
             let lo = -dy.max(0.0) / fh;
             let hi = 1.0 + (-dy).max(0.0) / fh;
             let x = spec.gap + c as f64 * (cw + spec.gap);
@@ -1165,9 +1178,16 @@ impl Layer {
                     .decode_width(spec.max_width)
                     .looping()
                     .mute()
-                    .lasting(spec.over)
+                    .from(spec.from + lead)
+                    .lasting(dur)
                     .drifting(Drift::new(0.0, dy).eased(Easing::Linear))
                     .opacity(spec.opacity);
+                if let Some(e) = spec.enter {
+                    layer = layer.entering(e);
+                }
+                if let Some(e) = spec.exit {
+                    layer = layer.exiting(e);
+                }
                 if !spec.shadow {
                     if let Content::Clip { shadow, .. } = &mut layer.content {
                         *shadow = None;
@@ -3068,6 +3088,7 @@ mod tests {
                 panic!("a wall is clips");
             }
             assert_eq!(l.duration, Some(spec.over));
+            assert_eq!(l.from, Time::ZERO);
         }
         assert_eq!(seen.len(), 7, "every clip is on the wall");
         for col in 0..4 {
@@ -3093,6 +3114,31 @@ mod tests {
         let dirs: Vec<f64> = (0..4).map(|c| a.iter().find(|l| matches!(l.placement, Some(Placement::Frac { fx, .. }) if (fx - (spec.gap + c as f64 * ((1.0 - spec.gap * 5.0) / 4.0 + spec.gap))).abs() < 1e-9)).unwrap().drift.unwrap().dy.signum()).collect();
         assert_eq!(dirs, [1.0, -1.0, 1.0, -1.0]);
         assert!(Layer::wall::<&str>(&[], &spec).is_empty());
+    }
+
+    #[test]
+    fn a_second_wall_cascades_in_from_a_beat_while_the_first_leaves() {
+        let first = WallSpec { over: Time::secs(10.0), exit: Some(Motion::fade(0.2)), ..Default::default() };
+        let second = WallSpec {
+            from: Time::secs(10.0),
+            over: Time::secs(5.0),
+            stagger: Time::secs(0.1),
+            enter: Some(Motion::fade(0.1)),
+            seed: 2,
+            ..Default::default()
+        };
+        let a = Layer::wall(&["a.mp4", "b.mp4"], &first);
+        let b = Layer::wall(&["g.mp4", "h.mp4"], &second);
+        assert!(a.iter().all(|l| l.exit.is_some() && l.from == Time::ZERO));
+        assert!(b.iter().all(|l| l.enter.is_some()));
+        let fw = (1.0 - second.gap * 5.0) / 4.0;
+        for c in 0..4 {
+            let x = second.gap + c as f64 * (fw + second.gap);
+            for l in b.iter().filter(|l| matches!(l.placement, Some(Placement::Frac { fx, .. }) if (fx - x).abs() < 1e-9)) {
+                assert!((l.from.as_secs() - (10.0 + 0.1 * c as f64)).abs() < 1e-9, "column {c} arrives on its beat of the cascade");
+                assert!((l.from.as_secs() + l.duration.unwrap().as_secs() - 15.0).abs() < 1e-9, "every column ends with the scene");
+            }
+        }
     }
 
     #[test]
