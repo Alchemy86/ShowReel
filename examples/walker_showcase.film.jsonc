@@ -1,0 +1,1940 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "title": "Pokewalker showcase",
+  "background": "#06060e",
+  "audio": [
+    {
+      "asset": "track.mp3"
+    }
+  ],
+  "opening": {
+    "name": "showcase",
+    "duration": 15.6,
+    "background": "#06060e",
+    "grade": {
+      "contrast": 0.14,
+      "saturation": 0.22,
+      "lift": 0.0,
+      "temperature": 0.0,
+      "vignette": 0.3
+    },
+    "layers": [
+      {
+        "type": "clip",
+        "asset": "wall-real-minigame.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": -0.37163382914725324,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-move-effects.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": -0.18863382914725324,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg8.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": -0.09375882914725324,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-battle-match.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.04517867085274675,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-park.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.14005367085274675,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-center.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.24619276859710765,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-monorail.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.3272054090465458,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg3.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.4220804090465458,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-pet-room.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.5282195067909067,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-stroll.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.6671570067909067,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg5.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.8060945067909067,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-race.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.012,
+          "fy": 0.9890945067909067,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 650.1056230797242,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg1.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": -0.012210063217464984,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg2.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.06880257723197322,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-cover.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.14981521768141143,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-gym-tour.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.3328152176814114,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-battle.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.43895431542577235,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-open-roll.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.5199669558752106,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-battle-match-b.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.7029669558752105,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-world-blossom-boulevard.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.8419044558752105,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg7.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 0.9367794558752105,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-short-pikachu-dash.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 1.0316544558752105,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-wild.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 1.1265294558752106,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-swim.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 1.2214044558752106,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-gym-tour-b.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 1.3162794558752107,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-battle-epic-ko.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 1.4111544558752107,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-race.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.259,
+          "fy": 1.5500919558752106,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -1143.4756377316921,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-surf.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": -0.35598757663229386,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg4.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": -0.2749749361828556,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg6.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": -0.13603743618285563,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-rec-petmode.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": -0.055024795733417425,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-palm.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.05111430201094348,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-rec-gymtour.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.1321269424603817,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-rec-promo.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.3151269424603817,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-minigame.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.4100019424603817,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-move-effects.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.5489394424603817,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg8.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.7319394424603818,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-battle-match.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.506,
+          "fy": 0.9149394424603818,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": 626.90780392116,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-park.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": -0.05223168322092547,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-center.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.053907414523435435,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-monorail.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.23690741452343544,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg3.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.34304651226779637,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-pet-room.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.43792151226779635,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-world-stroll.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.5327965122677963,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg5.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.6138091527172346,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-race.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.6948217931666728,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg1.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.7896967931666729,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-bg2.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 0.9726967931666728,
+          "fw": 0.235,
+          "fh": 0.0993890977443609
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-cover.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 1.0788358909110336,
+          "fw": 0.235,
+          "fh": 0.0742626404494382
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-gym-tour.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 1.1598485313604718,
+          "fw": 0.235,
+          "fh": 0.13218749999999999
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-real-battle.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 1.2987860313604718,
+          "fw": 0.235,
+          "fh": 0.088125
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "wall-dev-walker-open-roll.mp4",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "loop",
+        "max_width": 480,
+        "radius": 8.0,
+        "border": [
+          "#ffffff8c",
+          1.5
+        ],
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "placement": {
+          "fx": 0.753,
+          "fy": 1.3936610313604718,
+          "fw": 0.235,
+          "fh": 0.17625
+        },
+        "enter": null,
+        "exit": null,
+        "drift": {
+          "dx": 0.0,
+          "dy": -849.055858889102,
+          "scale_to": 1.0,
+          "easing": "linear"
+        },
+        "opacity": 0.62,
+        "z": 0
+      },
+      {
+        "type": "clip",
+        "asset": "device.mov",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "hold",
+        "max_width": 1920,
+        "radius": 0.0,
+        "border": null,
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 15.6,
+        "enter": null,
+        "exit": null,
+        "opacity": 1.0,
+        "z": 500
+      },
+      {
+        "type": "gradient",
+        "stops": [
+          [
+            0.0,
+            "#ff28be46"
+          ],
+          [
+            1.0,
+            "#28beff46"
+          ]
+        ],
+        "angle": 62.0,
+        "from": 0.0,
+        "duration": null,
+        "enter": null,
+        "exit": null,
+        "opacity": 1.0,
+        "z": 900
+      }
+    ]
+  },
+  "then": []
+}

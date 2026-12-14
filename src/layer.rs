@@ -433,6 +433,58 @@ fn burst_jitter(seed: u64, i: usize) -> f64 {
     u * 2.0 - 1.0
 }
 
+/// Spec for [`Layer::wall`] — see that constructor's doc for the effect. Plain data, tuned with
+/// struct-update syntax (`WallSpec { cols: 5, ..Default::default() }`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct WallSpec {
+    /// The film's frame in pixels: panel shapes and drift distances are computed against it.
+    pub frame: (f64, f64),
+    pub cols: usize,
+    /// How long the wall drifts and each clip plays: the scene's length.
+    pub over: Time,
+    /// Pixels a second the fastest column moves; every column gets 0.55..1.45 of it, and
+    /// neighbouring columns go opposite ways.
+    pub speed: f64,
+    /// The space between panels and from the frame's edge, as a fraction of the frame's width.
+    pub gap: f64,
+    /// Panel width over height; each panel takes one from here at random.
+    pub shapes: Vec<f64>,
+    pub radius: f64,
+    pub border: Option<(Color, f64)>,
+    /// Keep `framed`'s drop shadow. Off by default: dozens of blurred shadows cost render time
+    /// and a wall's gaps are small.
+    pub shadow: bool,
+    /// How much of each clip shows over the scene's background: below 1 dims the whole wall.
+    pub opacity: f64,
+    /// Decoded width per clip. A wall holds every clip at once, so keep it small.
+    pub max_width: u32,
+    pub seed: u64,
+}
+
+impl Default for WallSpec {
+    fn default() -> Self {
+        WallSpec {
+            frame: (1920.0, 1080.0),
+            cols: 4,
+            over: Time::secs(10.0),
+            speed: 40.0,
+            gap: 0.012,
+            shapes: vec![1.78, 1.33, 1.0, 1.5, 0.75, 1.78],
+            radius: 8.0,
+            border: Some((Color::rgba(255, 255, 255, 140), 1.5)),
+            shadow: false,
+            opacity: 1.0,
+            max_width: 480,
+            seed: 1,
+        }
+    }
+}
+
+/// A seeded unit value in 0..1 for the wall's layout (the burst's hash, re-scaled).
+fn wall_unit(seed: u64, i: usize) -> f64 {
+    (burst_jitter(seed, i) + 1.0) / 2.0
+}
+
 /// One depth-plane image in a [`Content::Parallax`] stack.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ParallaxPlane {
@@ -1071,6 +1123,62 @@ impl Layer {
                 layer
             })
             .collect()
+    }
+
+    /// A wall of many small looping clips drifting slowly behind whatever else is in the scene.
+    /// Columns of panels of varied shapes fill the frame edge to edge; each column drifts
+    /// straight up or down at its own speed (neighbours opposite ways, a parallax rather than a
+    /// slide of cards), every panel a looping, muted, framed `Content::Clip` on a linear
+    /// [`Drift`] for the scene's whole length. The columns start far enough past the frame that
+    /// the wall never runs out of panels. The assets are dealt out in a seeded shuffle, so
+    /// neighbours differ and the same `seed` always lays the same wall. Plain layers, spliced
+    /// in like [`Layer::burst`]'s: put the foreground at a higher `z`.
+    pub fn wall<S: AsRef<str>>(assets: &[S], spec: &WallSpec) -> Vec<Layer> {
+        if assets.is_empty() || spec.cols == 0 || spec.shapes.is_empty() {
+            return Vec::new();
+        }
+        let (fw, fh) = spec.frame;
+        let over = spec.over.as_secs();
+        let cols = spec.cols as f64;
+        let cw = (1.0 - spec.gap * (cols + 1.0)) / cols;
+        let mut order: Vec<usize> = (0..assets.len()).collect();
+        for k in (1..order.len()).rev() {
+            let j = (wall_unit(spec.seed, 1000 + k) * (k + 1) as f64) as usize % (k + 1);
+            order.swap(k, j);
+        }
+        let mut out = Vec::new();
+        let mut n = 0usize;
+        for c in 0..spec.cols {
+            let dir = if c % 2 == 0 { 1.0 } else { -1.0 };
+            let dy = dir * spec.speed * (0.55 + 0.9 * wall_unit(spec.seed, 2000 + c)) * over;
+            let lo = -dy.max(0.0) / fh;
+            let hi = 1.0 + (-dy).max(0.0) / fh;
+            let x = spec.gap + c as f64 * (cw + spec.gap);
+            let mut y = lo - wall_unit(spec.seed, 3000 + c) * 0.1;
+            while y < hi {
+                let ratio = spec.shapes[(wall_unit(spec.seed, 4000 + n) * spec.shapes.len() as f64) as usize % spec.shapes.len()];
+                let h = cw * fw / ratio / fh;
+                let asset = assets[order[n % order.len()]].as_ref();
+                let mut layer = Layer::clip(asset)
+                    .frac(x, y, cw, h)
+                    .framed(spec.radius, spec.border)
+                    .decode_width(spec.max_width)
+                    .looping()
+                    .mute()
+                    .lasting(spec.over)
+                    .drifting(Drift::new(0.0, dy).eased(Easing::Linear))
+                    .opacity(spec.opacity);
+                if !spec.shadow {
+                    if let Content::Clip { shadow, .. } = &mut layer.content {
+                        *shadow = None;
+                    }
+                }
+                out.push(layer);
+                y += h + spec.gap * fw / fh;
+                n += 1;
+            }
+        }
+        out
     }
 
     // ---- builders --------------------------------------------------------
@@ -2941,6 +3049,50 @@ mod tests {
             let step = (headings[i] - headings[i - 1]).rem_euclid(360.0);
             assert!((step - 90.0).abs() < 1e-6, "{headings:?}");
         }
+    }
+
+    #[test]
+    fn a_wall_never_runs_dry_and_is_laid_from_its_seed() {
+        let assets: Vec<String> = (0..7).map(|i| format!("c{i}.mp4")).collect();
+        let spec = WallSpec { frame: (1080.0, 1920.0), cols: 4, over: Time::secs(15.6), speed: 60.0, seed: 5, ..Default::default() };
+        let a = Layer::wall(&assets, &spec);
+        assert_eq!(a, Layer::wall(&assets, &spec), "same seed, same wall");
+        assert_ne!(a, Layer::wall(&assets, &WallSpec { seed: 6, ..spec.clone() }));
+        let mut seen = std::collections::HashSet::new();
+        for l in &a {
+            if let Content::Clip { asset, mode, audio, .. } = &l.content {
+                seen.insert(asset.clone());
+                assert_eq!(*mode, ClipLoop::Loop);
+                assert!(audio.muted);
+            } else {
+                panic!("a wall is clips");
+            }
+            assert_eq!(l.duration, Some(spec.over));
+        }
+        assert_eq!(seen.len(), 7, "every clip is on the wall");
+        for col in 0..4 {
+            let cw = (1.0 - spec.gap * 5.0) / 4.0;
+            let x = spec.gap + col as f64 * (cw + spec.gap);
+            let lane: Vec<&Layer> = a.iter().filter(|l| matches!(l.placement, Some(Placement::Frac { fx, .. }) if (fx - x).abs() < 1e-9)).collect();
+            assert!(!lane.is_empty());
+            for t in [0.0, 0.25, 0.5, 1.0] {
+                let spans: Vec<(f64, f64)> = lane
+                    .iter()
+                    .map(|l| {
+                        let Some(Placement::Frac { fy, fh, .. }) = l.placement else { unreachable!() };
+                        let d = l.drift.unwrap().dy * t;
+                        (fy + d / 1920.0, fy + fh + d / 1920.0)
+                    })
+                    .collect();
+                for k in 0..=20 {
+                    let row = k as f64 / 20.0;
+                    assert!(spans.iter().any(|(a, b)| *a <= row && row <= *b + spec.gap * 1080.0 / 1920.0), "column {col} has a hole at {row} when {t} of the way through");
+                }
+            }
+        }
+        let dirs: Vec<f64> = (0..4).map(|c| a.iter().find(|l| matches!(l.placement, Some(Placement::Frac { fx, .. }) if (fx - (spec.gap + c as f64 * ((1.0 - spec.gap * 5.0) / 4.0 + spec.gap))).abs() < 1e-9)).unwrap().drift.unwrap().dy.signum()).collect();
+        assert_eq!(dirs, [1.0, -1.0, 1.0, -1.0]);
+        assert!(Layer::wall::<&str>(&[], &spec).is_empty());
     }
 
     #[test]
