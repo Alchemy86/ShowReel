@@ -594,9 +594,15 @@ pub fn probe_size(path: &Path) -> Result<(u32, u32)> {
     if !out.status.success() {
         bail!("ffprobe failed on {}: {}", path.display(), String::from_utf8_lossy(&out.stderr).trim());
     }
-    let s = String::from_utf8_lossy(&out.stdout);
-    let s = s.trim().lines().next().unwrap_or("").trim();
-    let (w, h) = s.split_once('x').with_context(|| format!("ffprobe gave {s:?} for {}", path.display()))?;
+    parse_size(&String::from_utf8_lossy(&out.stdout), path)
+}
+
+/// `WxH` from ffprobe's first line. A clip carrying side data (a phone's rotation matrix) makes
+/// ffprobe append an empty field (`480x854x`), so only the first two fields are read.
+fn parse_size(stdout: &str, path: &Path) -> Result<(u32, u32)> {
+    let line = stdout.trim().lines().next().unwrap_or("").trim();
+    let mut f = line.split('x');
+    let (w, h) = (f.next().unwrap_or(""), f.next().with_context(|| format!("ffprobe gave {line:?} for {}", path.display()))?);
     Ok((w.trim().parse()?, h.trim().parse()?))
 }
 
@@ -617,6 +623,15 @@ pub fn probe_duration(path: &Path) -> Result<f64> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_probed_size_survives_the_empty_field_a_rotated_clip_adds() {
+        let p = Path::new("held.mp4");
+        assert_eq!(parse_size("1080x1920\n", p).unwrap(), (1080, 1920));
+        assert_eq!(parse_size("480x854x\n", p).unwrap(), (480, 854));
+        assert!(parse_size("", p).is_err());
+        assert!(parse_size("480\n", p).is_err());
+    }
+
     use super::*;
 
     fn dummy(n: usize) -> Clip {
