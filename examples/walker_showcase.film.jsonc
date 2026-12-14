@@ -7204,7 +7204,7 @@
           "muted": true
         },
         "from": 0.0,
-        "duration": 34.498000000000005,
+        "duration": 40.48,
         "placement": {
           "fx": 0.0,
           "fy": 0.012,
@@ -7212,14 +7212,7 @@
           "fh": 0.06666666666666667
         },
         "enter": null,
-        "exit": {
-          "kind": "fade",
-          "duration": 0.2,
-          "timing": {
-            "kind": "eased",
-            "easing": "out-cubic"
-          }
-        },
+        "exit": null,
         "opacity": 1.0,
         "z": 450
       },
@@ -7238,7 +7231,7 @@
           "muted": true
         },
         "from": 0.0,
-        "duration": 34.498000000000005,
+        "duration": 40.48,
         "placement": {
           "fx": 0.0,
           "fy": 0.8775833333333334,
@@ -7246,14 +7239,7 @@
           "fh": 0.04375
         },
         "enter": null,
-        "exit": {
-          "kind": "fade",
-          "duration": 0.2,
-          "timing": {
-            "kind": "eased",
-            "easing": "out-cubic"
-          }
-        },
+        "exit": null,
         "opacity": 1.0,
         "z": 450
       },
@@ -7272,7 +7258,7 @@
           "muted": true
         },
         "from": 0.0,
-        "duration": 34.498000000000005,
+        "duration": 40.48,
         "placement": {
           "fx": 0.0,
           "fy": 0.9213333333333333,
@@ -7280,14 +7266,7 @@
           "fh": 0.06666666666666667
         },
         "enter": null,
-        "exit": {
-          "kind": "fade",
-          "duration": 0.2,
-          "timing": {
-            "kind": "eased",
-            "easing": "out-cubic"
-          }
-        },
+        "exit": null,
         "opacity": 1.0,
         "z": 450
       },
