@@ -5,10 +5,10 @@
 //!   wall-*.mp4    the small clips (any number; this lists them from --wall)
 //!   device.mov    the walker turn with alpha (ProRes 4444), the screen footage already on its glass
 //!   gym-*.mp4     with --swap SECS: the clip set the wall changes to on that beat (a cascade)
-//!   end.mp4       with --cut SECS: the real clip the film hard-matches into at that time
+//!   end.mp4       with --cut SECS: the real clip (his hand taking the walker) that fades in at that time
 //!   track.wav     the soundtrack (track.mp3 or any audio file; `--track NAME`)
 //!
-//!   cargo run --release --example walker_showcase -- --secs 43.52 --swap 33.72 --cut 37.625 --track track.wav --wall ASSET_DIR -o examples/walker_showcase.film.jsonc
+//!   cargo run --release --example walker_showcase -- --secs 40.81 --swap 12.361 --cut 33.908 --track track.wav --wall ASSET_DIR -o examples/walker_showcase.film.jsonc
 //!   showreel render examples/walker_showcase.film.jsonc -A ASSET_DIR -o out.mp4
 //!
 //! The pokewalker repo's `software/pw-shorts/tools/showcase/` makes the assets (README there).
@@ -55,7 +55,7 @@ fn main() -> anyhow::Result<()> {
     anyhow::ensure!(!clips.is_empty(), "no wall-*.mp4 in {}", wall_dir.display());
 
     // The wall runs to `cut` (where the film match-cuts into the real clip) when there is one.
-    let wall_end = cut.unwrap_or(secs);
+    let wall_end = cut.map(|c| c + 0.2).unwrap_or(secs);
     let base = WallSpec {
         frame: (1080.0, 1920.0),
         cols: 4,
@@ -96,18 +96,19 @@ fn main() -> anyhow::Result<()> {
             ));
         }
     }
-    scene = scene.layer(Layer::clip("device.mov").lasting(Time::secs(wall_end)).mute().z(500));
+    // The 3D walker is already where the real one will be; with `cut` the real clip fades in under it (the empty
+    // wall, then his hand coming in from the left), his hand closes on it 1.0 s later, and the virtual walker
+    // cross-fades into the real one a few frames later.
+    let device_end = cut.map(|c| c + 1.16).unwrap_or(secs);
+    let mut device = Layer::clip("device.mov").lasting(Time::secs(device_end)).mute().z(500);
+    if cut.is_some() {
+        device = device.exiting(Motion::fade(0.14));
+    }
+    scene = scene.layer(device);
     if let Some(c) = cut {
-        scene = scene
-            .layer(Layer::clip("end.mp4").from(Time::secs(c)).lasting(Time::secs(secs - c)).mute().z(600))
-            .layer(
-                Layer::solid(Color::rgba(255, 255, 255, 255))
-                    .from(Time::secs(c - 0.05))
-                    .lasting(Time::secs(0.2))
-                    .entering(Motion::fade(0.04))
-                    .exiting(Motion::fade(0.14))
-                    .z(800),
-            );
+        scene = scene.layer(
+            Layer::clip("end.mp4").from(Time::secs(c)).lasting(Time::secs(secs - c)).entering(Motion::fade(0.3)).mute().z(400),
+        );
     }
     scene = scene.layer(
         Layer::gradient(vec![(0.0, Color::rgba(255, 40, 190, 70)), (1.0, Color::rgba(40, 190, 255, 70))], 62.0).z(900),
