@@ -7191,7 +7191,7 @@
       },
       {
         "type": "clip",
-        "asset": "parade.mov",
+        "asset": "marquee.mov",
         "fit": "cover",
         "start": 0.0,
         "speed": 1.0,
@@ -7241,9 +7241,43 @@
         "duration": 34.498000000000005,
         "placement": {
           "fx": 0.0,
-          "fy": 0.07866666666666666,
+          "fy": 0.8775833333333334,
           "fw": 1.0,
           "fh": 0.04375
+        },
+        "enter": null,
+        "exit": {
+          "kind": "fade",
+          "duration": 0.2,
+          "timing": {
+            "kind": "eased",
+            "easing": "out-cubic"
+          }
+        },
+        "opacity": 1.0,
+        "z": 450
+      },
+      {
+        "type": "clip",
+        "asset": "parade.mov",
+        "fit": "cover",
+        "start": 0.0,
+        "speed": 1.0,
+        "mode": "hold",
+        "max_width": 1920,
+        "radius": 0.0,
+        "border": null,
+        "shadow": null,
+        "audio": {
+          "muted": true
+        },
+        "from": 0.0,
+        "duration": 34.498000000000005,
+        "placement": {
+          "fx": 0.0,
+          "fy": 0.9213333333333333,
+          "fw": 1.0,
+          "fh": 0.06666666666666667
         },
         "enter": null,
         "exit": {

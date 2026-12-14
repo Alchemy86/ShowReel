@@ -119,7 +119,13 @@ fn main() -> anyhow::Result<()> {
     }
     if bands {
         let top = Time::secs(wall_end);
-        for (asset, fy, fh) in [("parade.mov", 0.012, 128.0 / 1920.0), ("ticker.mov", 0.012 + 128.0 / 1920.0, 84.0 / 1920.0)] {
+        // top: the tester marquee (128 px); bottom: the feature ticker (84 px) over the live stream's parade (128 px)
+        let bottom = 1.0 - 0.012 - 128.0 / 1920.0;
+        for (asset, fy, fh) in [
+            ("marquee.mov", 0.012, 128.0 / 1920.0),
+            ("ticker.mov", bottom - 84.0 / 1920.0, 84.0 / 1920.0),
+            ("parade.mov", bottom, 128.0 / 1920.0),
+        ] {
             scene = scene.layer(
                 Layer::clip(asset).frac(0.0, fy, 1.0, fh).lasting(top).exiting(Motion::fade(0.2)).mute().z(450),
             );
