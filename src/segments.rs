@@ -189,6 +189,7 @@ fn render_segment(renderer: &Renderer, video_opts: &EncodeOptions, seg_path: &Pa
     let film = renderer.film;
     let mut sink = FfmpegSink::new(seg_path, film.width, film.height, film.fps, video_opts, film.background)?;
     renderer.render_range(range, &mut sink)?;
+    renderer.assets.release_streaming_clips();
     Ok(())
 }
 

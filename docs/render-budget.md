@@ -165,3 +165,16 @@ then a film whose one layer is `{"type": "clip", "asset": "source.mp4", "fit": "
 CPU-bound comparison film needs no assets at all — a `title`/`gradient`/`counter`
 layer stack is enough; see `src/segments.rs`'s own `solid_film` test helper for the
 smallest version of the same idea.
+
+## Containers: the whole cgroup chain, working set only (2026-12-19)
+
+`read_cgroup_memory` used to read only the leaf cgroup named by
+`/proc/self/cgroup`. In a pod the limit can sit on an ancestor while the leaf
+says `max`, and with a cgroup namespace the named path may not exist under
+`/sys/fs/cgroup` at all (the pod's own limit is `/sys/fs/cgroup/memory.max`).
+It now reads every level from the process's cgroup up to `/sys/fs/cgroup`,
+falling back to `/sys/fs/cgroup` itself, and takes the tightest `max` and the
+tightest headroom. Headroom is `memory.max - (memory.current - inactive_file)`:
+page cache from the footage a render reads and the segments it writes is
+reclaimable and was being charged to the render as if it were its own memory,
+which made the measured per-worker cost, and so the worker count, wrong.

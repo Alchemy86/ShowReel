@@ -144,7 +144,19 @@ impl<'a> Renderer<'a> {
     /// try to decode the same 48-megapixel still; the cache would serialise
     /// them but only after the work was already duplicated.
     pub fn preload(&self) -> Result<()> {
-        for u in self.film.assets_used() {
+        self.preload_used(self.film.assets_used())
+    }
+
+    /// [`Renderer::preload`] for only what frames `range` can show, so a
+    /// segment of a long film opens its own clips and no others.
+    pub fn preload_range(&self, range: &std::ops::Range<u32>) -> Result<()> {
+        let fps = self.film.fps;
+        let window = (range.start as f64 / fps, range.end as f64 / fps);
+        self.preload_used(self.film.assets_used_between(Some(window)))
+    }
+
+    fn preload_used(&self, used: Vec<crate::timeline::AssetUse>) -> Result<()> {
+        for u in used {
             match u {
                 crate::timeline::AssetUse::Still(a) => {
                     self.assets.still(&a)?;
@@ -251,7 +263,7 @@ impl<'a> Renderer<'a> {
         sink: &mut dyn FrameSink,
     ) -> Result<RenderStats> {
         let start = Instant::now();
-        self.preload()?;
+        self.preload_range(&range)?;
         #[cfg(feature = "parallel")]
         let threads = rayon::current_num_threads().max(1);
         #[cfg(not(feature = "parallel"))]

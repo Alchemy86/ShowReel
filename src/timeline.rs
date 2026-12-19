@@ -576,6 +576,15 @@ impl Film {
     /// Used to decode everything once up front rather than having twenty
     /// worker threads discover the same file at the same moment.
     pub fn assets_used(&self) -> Vec<AssetUse> {
+        self.assets_used_between(None)
+    }
+
+    /// [`Film::assets_used`] restricted to scenes on screen at some point in
+    /// the film-time window `[from, to)` seconds (a transition's overlap
+    /// counts for both scenes). What a render of a frame sub-range needs
+    /// loaded; everything else stays closed.
+    pub fn assets_used_between(&self, window: Option<(f64, f64)>) -> Vec<AssetUse> {
+        let placed = self.timeline.placements();
         let mut seen = Vec::new();
         let mut push = |u: AssetUse| {
             if !seen.contains(&u) {
@@ -583,6 +592,12 @@ impl Film {
             }
         };
         for i in 0..self.timeline.scene_count() {
+            if let Some((from, to)) = window {
+                let p = placed[i];
+                if p.end().as_secs() <= from || p.start.as_secs() >= to {
+                    continue;
+                }
+            }
             for l in &self.timeline.scene(i).layers {
                 match &l.content {
                     crate::layer::Content::Still { asset, .. } => {
@@ -1038,6 +1053,27 @@ mod tests {
                 .layer(Layer::clip("a.mp4").trim(10.0, 2.0)),
         );
         assert_eq!(f.assets_used().len(), 2);
+    }
+
+    #[test]
+    fn assets_used_between_names_only_scenes_on_screen_in_the_window() {
+        let f = Film::new(64, 36, 30.0)
+            .open(Scene::new(2.0).layer(Layer::clip("a.mp4")))
+            .cut_to(Scene::new(2.0).layer(Layer::clip("b.mp4")))
+            .cut_to(Scene::new(2.0).layer(Layer::clip("c.mp4")));
+        let names = |w: (f64, f64)| -> Vec<String> {
+            f.assets_used_between(Some(w))
+                .into_iter()
+                .filter_map(|u| match u {
+                    AssetUse::Clip { asset, .. } => Some(asset),
+                    _ => None,
+                })
+                .collect()
+        };
+        assert_eq!(names((0.0, 2.0)), ["a.mp4"]);
+        assert_eq!(names((1.9, 4.1)), ["a.mp4", "b.mp4", "c.mp4"]);
+        assert_eq!(names((4.0, 6.0)), ["c.mp4"]);
+        assert_eq!(f.assets_used().len(), 3);
     }
 
     #[test]

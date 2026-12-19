@@ -123,21 +123,51 @@ impl MachineState {
 /// `systemd-run`/container wrapper doesn't change for the life of the
 /// process, but nothing here assumes that.
 fn read_cgroup_memory() -> Option<(u64, u64)> {
-    let cgroup_line = std::fs::read_to_string("/proc/self/cgroup").ok()?;
-    // cgroup v2's unified hierarchy is always the "0::" line; cgroup v1's
-    // per-controller lines (needed for anything with a non-"0::" prefix)
-    // aren't handled — a v1-only host reports no cgroup ceiling here, the
-    // same as no cgroup at all.
-    let suffix = cgroup_line.lines().find_map(|l| l.strip_prefix("0::"))?;
-    let base = format!("/sys/fs/cgroup{suffix}");
-    let max_raw = std::fs::read_to_string(format!("{base}/memory.max")).ok()?;
-    let max_raw = max_raw.trim();
-    if max_raw == "max" {
-        return None;
+    let cgroup_line = std::fs::read_to_string("/proc/self/cgroup").unwrap_or_default();
+    // cgroup v2's unified hierarchy is always the "0::" line. Inside a
+    // container with its own cgroup namespace that path is "/" (or points at
+    // a directory that does not exist under the mount), and the container's
+    // own limit is `/sys/fs/cgroup/memory.max` itself.
+    let suffix = cgroup_line.lines().find_map(|l| l.strip_prefix("0::")).unwrap_or("/");
+    let mut dir = std::path::PathBuf::from(format!("/sys/fs/cgroup{suffix}"));
+    if !dir.join("memory.current").exists() {
+        dir = std::path::PathBuf::from("/sys/fs/cgroup");
     }
-    let max: u64 = max_raw.parse().ok()?;
-    let current: u64 = std::fs::read_to_string(format!("{base}/memory.current")).ok()?.trim().parse().ok()?;
-    Some((max, max.saturating_sub(current)))
+    let root = std::path::Path::new("/sys/fs/cgroup");
+    let mut tightest: Option<(u64, u64)> = None;
+    // The limit may sit on any ancestor (a pod's limit is on the pod's
+    // cgroup, the task's own leaf says "max"), so every level up to the
+    // mount is read and the tightest headroom wins.
+    loop {
+        if let Some(level) = read_cgroup_level(&dir) {
+            tightest = Some(match tightest {
+                Some((max, avail)) => (max.min(level.0), avail.min(level.1)),
+                None => level,
+            });
+        }
+        if dir == root || !dir.pop() || !dir.starts_with(root) {
+            break;
+        }
+    }
+    tightest
+}
+
+/// One cgroup v2 directory's `(memory.max, memory.max - memory.current)`, or
+/// `None` when it has no numeric limit.
+fn read_cgroup_level(dir: &std::path::Path) -> Option<(u64, u64)> {
+    let max_raw = std::fs::read_to_string(dir.join("memory.max")).ok()?;
+    let max: u64 = max_raw.trim().parse().ok()?;
+    let current: u64 = std::fs::read_to_string(dir.join("memory.current")).ok()?.trim().parse().ok()?;
+    // Page cache the kernel can drop on demand (`inactive_file`) is not
+    // pressure: counting it would make every file a render reads or writes
+    // look like memory the render itself holds, and shrink the plan for it.
+    let reclaimable = std::fs::read_to_string(dir.join("memory.stat"))
+        .ok()
+        .and_then(|stat| {
+            stat.lines().find_map(|l| l.strip_prefix("inactive_file ").and_then(|v| v.trim().parse::<u64>().ok()))
+        })
+        .unwrap_or(0);
+    Some((max, max.saturating_sub(current.saturating_sub(reclaimable))))
 }
 
 /// However much of `available_bytes` a render may plan against — see
@@ -469,6 +499,19 @@ mod tests {
         assert_eq!(parse_kb("   16384 kB"), Some(16384 * 1024));
         assert_eq!(parse_kb("0 kB"), Some(0));
         assert_eq!(parse_kb("not a number kB"), None);
+    }
+
+    #[test]
+    fn a_cgroup_levels_headroom_ignores_reclaimable_page_cache() {
+        let dir = std::env::temp_dir().join(format!("showreel-cgroup-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("memory.max"), "1000\n").unwrap();
+        std::fs::write(dir.join("memory.current"), "600\n").unwrap();
+        std::fs::write(dir.join("memory.stat"), "anon 300\ninactive_file 200\n").unwrap();
+        assert_eq!(read_cgroup_level(&dir), Some((1000, 600)));
+        std::fs::write(dir.join("memory.max"), "max\n").unwrap();
+        assert_eq!(read_cgroup_level(&dir), None);
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]

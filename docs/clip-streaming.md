@@ -114,3 +114,38 @@ scrambled, repeated, backward-then-forward time sequence — standing in for
   a very high core count on a very large frame size is the one case that
   could still push a single streaming clip's memory higher than these
   numbers suggest; the byte cap exists specifically to bound that.
+
+## Live decoders held for the whole film (2026-12-19)
+
+The streaming design bounded one clip. It did not bound a film of many clips.
+`Renderer::render_range` preloaded every clip the *whole film* names, and each
+streaming clip primes a running `ffmpeg` at load and keeps it. Three leaks
+stacked:
+
+1. A 36-clip film opened 36 `ffmpeg` children for every segment, though a
+   segment shows two or three scenes.
+2. The streaming decoder's command carried no `-threads`; the per-worker hint
+   is thread-local and the decoder is spawned from a rayon thread that never
+   saw it, so every child used a thread and frame-buffer set per core.
+3. A store never dropped a clip once decoded, and a `StreamState` dropped
+   without killing its child, so clips and decoders accumulated segment after
+   segment.
+
+Reproduced on the cluster with the Pokewalker ecosystem film (36 scenes,
+1920x1080 at 30 fps, 7,748 frames, 33 segments, 36 clips of 9 to 30 s, 394 MB):
+before, the first segment alone measured **16,492 MB per worker**, a single
+serial worker grew past 21 GB inside its first minutes (pod memory, cache
+included) and the render was OOM-killed at 28 GiB.
+
+The fix: preload only what the frame range can show
+(`Film::assets_used_between`), release streaming clips when a segment ends
+(`AssetStore::release_streaming_clips`, plus `Drop` on `StreamState`), and give
+the streaming decoder `-threads`/`-filter_threads` from the hint captured at
+load (default 2).
+
+After, same film, same pod size, 2 workers: first segment measured ~400 MB per
+worker and pod memory stayed between 2 and 7 GB across 14 segments, flat rather
+than climbing. A 6-scene cut of the film (903 frames, `--max-workers 1`) peaked
+at 4.4 GB against 7.5 GB before, and its decoded output is frame-identical:
+`ffmpeg -f framemd5` over all 903 frames of the before and after renders is
+byte-equal.

@@ -83,6 +83,12 @@ const EAGER_MAX_BYTES: usize = 256 * 1024 * 1024;
 /// case memory for one streaming clip to this, independent of resolution.
 const STREAM_MEMORY_BUDGET: usize = 512 * 1024 * 1024;
 
+/// Decode threads for one streaming clip's `ffmpeg` when no per-worker cap was
+/// set. A streaming decode is one sequential pipe, so a few threads keep it
+/// ahead of the renderer; left to auto-detect, every live stream grabs a
+/// thread and frame-buffer set per core (hundreds of MB each at 1080p).
+const DEFAULT_STREAM_DECODE_THREADS: u32 = 2;
+
 /// A decoded clip: RGBA frames at a fixed rate, backed eagerly or lazily —
 /// see the module doc.
 pub struct Clip {
@@ -130,6 +136,20 @@ struct StreamState {
     /// Insertion order, for FIFO eviction once `cache` exceeds `cache_cap`.
     order: VecDeque<usize>,
     cache_cap: usize,
+    /// ffmpeg's decode thread cap, captured from [`set_decode_threads_hint`]
+    /// on the thread that loaded the clip (the thread that later spawns the
+    /// decoder is a rayon worker, which never saw the hint).
+    decode_threads: u32,
+}
+
+impl Drop for StreamState {
+    fn drop(&mut self) {
+        if let Some((mut child, out)) = self.decoder.take() {
+            drop(out);
+            let _ = child.kill();
+            let _ = child.wait();
+        }
+    }
 }
 
 impl Clip {
@@ -198,6 +218,7 @@ impl Clip {
                 cache: HashMap::new(),
                 order: VecDeque::new(),
                 cache_cap,
+                decode_threads: DECODE_THREADS_HINT.with(|c| c.get()).unwrap_or(DEFAULT_STREAM_DECODE_THREADS),
             };
             // Prove the file actually decodes now — the one piece of the old
             // "loud at load" guarantee that's still cheap to keep — and prime
@@ -226,6 +247,11 @@ impl Clip {
         let (width, height) = frames.first().map(|p| (p.width(), p.height())).unwrap_or((1, 1));
         let frames = frames.into_iter().map(Arc::new).collect();
         Clip { backing: Backing::Eager(frames), fps, width, height, source: PathBuf::new() }
+    }
+
+    /// Whether frames come from a live `ffmpeg` child rather than memory.
+    pub fn is_streaming(&self) -> bool {
+        matches!(self.backing, Backing::Streaming(_))
     }
 
     /// The number of frames — exact once known (always, for an eager clip;
@@ -455,6 +481,8 @@ impl StreamState {
         let seek = trim_start + idx as f64 / self.fps;
         let mut cmd = Command::new("ffmpeg");
         cmd.arg("-nostdin").arg("-loglevel").arg("error");
+        cmd.arg("-threads").arg(self.decode_threads.to_string());
+        cmd.arg("-filter_threads").arg(self.decode_threads.to_string());
         cmd.arg("-ss").arg(format!("{seek}"));
         cmd.arg("-i").arg(&self.path);
         if let Some((_, dur)) = self.trim {

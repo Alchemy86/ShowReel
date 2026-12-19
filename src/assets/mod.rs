@@ -165,6 +165,14 @@ impl AssetStore {
         Ok(c)
     }
 
+    /// Drop every streaming clip (its `ffmpeg` child and frame cache) while
+    /// keeping eagerly decoded and programmatically inserted ones. A streaming
+    /// clip reopens from its file on the next request, so this is how a
+    /// long render stops holding every clip it has ever touched.
+    pub fn release_streaming_clips(&self) {
+        self.clips.lock().unwrap().retain(|_, c| !c.is_streaming());
+    }
+
     /// Parse a chart's external data file once, caching it. Resolved through
     /// the same [`Resolver`] chain as a still or clip, so `-A`/`--assets` and
     /// absolute paths locate it identically.
